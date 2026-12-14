@@ -300,8 +300,8 @@
   <p class="subtitle" id="subtitle"></p>
   <div class="theme-row" id="theme-row"><span class="tr-label">Theme</span></div>
   <div class="header-nav" id="program-nav">
-    <button class="nav-btn prog-btn active" onclick="switchProgram('hyrox',this)">Hybrid Week</button>
-    <button class="nav-btn prog-btn" onclick="switchProgram('fb',this)">3× Full Body</button>
+    <button class="nav-btn prog-btn active" onclick="switchProgram('ulu',this)">3× ULU</button>
+    <button class="nav-btn prog-btn" onclick="switchProgram('hyrox',this)">Hybrid Week</button>
     <button class="nav-btn prog-btn" onclick="switchProgram('ulul',this)">4× ULUL</button>
   </div>
   <div class="header-nav">
@@ -463,151 +463,6 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const DAYS_FB = [
-  {
-    id:1, title:'Full Body Strength A', subtitle:'Mon · Squat Focus', type:'strength', pill:'Strength A', tag:'Squat Focus', tagType:'strength',
-    desc:'Squat anchor on fresh legs. Mains: add load weekly, stay 2–4 RIR — do not grind. Accessories 1–3 RIR · isolation to failure.',
-    warmup:['3D lunge — 2×7 / direction','Knee-to-wall ankle rocks','Half-kneeling hip-flexor stretch (daily, incl. rest days)','Banded lateral walk','Short-foot + big-toe drill','Reactive primer — jump rope / low pogos / A-skips · ~1 min, low + springy'],
-    slots:[
-      { id:'s1a', idx:'1', cat:'Plyo Primer', primary:'Box Jumps', sets:'3×3-5 · crisp',
-        alts:[{name:'Squat Jumps',sets:'3×5'},{name:'Broad Jumps',sets:'3×4'},{name:'Tuck Jumps',sets:'3×5'},{name:'Depth Drops',sets:'3×4'}] },
-      { id:'s1b', idx:'2', cat:'Heavy Squat', primary:'Back Squat', sets:'4×3-5 · 2-4 RIR',
-        alts:[{name:'Front Squat',sets:'4×4'},{name:'Safety Bar Squat',sets:'4×5'},{name:'Pause Squat',sets:'4×4'},{name:'Goblet Squat',sets:'3×8'}] },
-      { id:'s1c', idx:'3', cat:'Hinge / Glute', primary:'Barbell Hip Thrust', sets:'3×6-10 · 2-3 RIR',
-        alts:[{name:'BB Glute Bridge',sets:'3×8'},{name:'Cable Pull-Through',sets:'3×12'},{name:'B-Stance Hip Thrust',sets:'3×10 each'},{name:'Good Mornings',sets:'3×10'}] },
-      { id:'s1d', idx:'4', cat:'Horizontal Push', primary:'Bench Press', sets:'4×4-6 · 2-3 RIR',
-        alts:[{name:'DB Bench Press',sets:'4×8'},{name:'Weighted Dip',sets:'3×8'},{name:'Incline DB Press',sets:'4×8'},{name:'Cable Chest Press',sets:'3×10'}] },
-      { id:'s1e', idx:'5', cat:'Vertical Press', primary:'DB Shoulder Press', sets:'3×6-10 · 1-3 RIR',
-        alts:[{name:'Arnold Press',sets:'3×10'},{name:'Landmine Press',sets:'3×10 each'},{name:'Push Press',sets:'4×5'},{name:'Cable Press',sets:'3×12'}] },
-      { id:'s1f', idx:'6', cat:'Vertical Pull', primary:'Pull-Ups', sets:'3×5-8 · 1-3 RIR',
-        alts:[{name:'Chin-Ups',sets:'3×5-8'},{name:'Lat Pulldown',sets:'4×8'},{name:'Assisted Pull-Up',sets:'4×8'},{name:'Neutral-Grip Pull-Up',sets:'3×6'}] },
-      { id:'s1g', idx:'7', cat:'Isolation + Soleus', primary:'Bent-Knee Calf Raise', sets:'2-3×12-15 · to failure',
-        alts:[{name:'Seated Calf Raise',sets:'3×15'},{name:'Biceps Curl',sets:'3×12'},{name:'Cable Lateral Raise',sets:'3×15'},{name:'Hammer Curl',sets:'3×12'}] },
-      { id:'s1h', idx:'8', cat:'Core + Adductor', primary:'Ab Wheel Rollout', sets:'2-3×8-10',
-        alts:[{name:'Copenhagen Plank',sets:'3×20 sec each'},{name:'Dead Bug',sets:'3×8 each'},{name:'Pallof Press',sets:'3×10'},{name:'Hanging Leg Raise',sets:'3×10'}] },
-      { id:'s1i', idx:'9', cat:'Carry', primary:'Farmer Carry', sets:'3×50 steps · ½ BW',
-        alts:[{name:'Suitcase Carry',sets:'3×30m each'},{name:'Trap-Bar Carry',sets:'3×40m'},{name:'Double KB Carry',sets:'3×40m'}] },
-      { id:'s1j', idx:'10', cat:'Corrective', primary:'Face Pulls', sets:'2×12',
-        alts:[{name:'Band Pull-Aparts',sets:'3×15'},{name:'Reverse Pec-Deck',sets:'3×15'},{name:'W-Raises',sets:'3×12'}] },
-    ]
-  },
-  {
-    id:2, title:'Easy Zone 2 Run', subtitle:'Tue · Easy Run', type:'run', pill:'Easy Run', tag:'Easy Run', tagType:'run',
-    desc:'Easy aerobic only. Keep it conversational — this protects tomorrow\'s quality run and keeps your legs fresh for the week.',
-    runCards:[
-      { title:'Zone 2 Easy Run', stats:['30–45 min','Zone 2','conversational'],
-        desc:'Truly easy effort. If you cannot hold a full sentence, slow down. Base work only.',
-        alts:[] },
-      { title:'Optional Mobility', stats:['~10 min'],
-        desc:'',
-        alts:['Couch stretch — 2×60 sec each','90/90 hip switches — 2×10','Ankle rocks — 2×10 each','World\'s greatest stretch — 2×5 each'] },
-    ]
-  },
-  {
-    id:3, title:'Double — Quality Run + Strength B', subtitle:'Wed · AM Run / PM Hinge', type:'double', pill:'Run + Str B', tag:'Double · Hinge', tagType:'strength',
-    desc:'AM: the only quality run of the week. PM: Strength B, ideally 6+ hrs later. Hinge is paired with the hard run on purpose — you load a different pattern than the run just fatigued. Both sessions run slightly submaximal; that is the trade for a clean rest day tomorrow.',
-    warmup:['3D lunge — 2×7 / direction','Knee-to-wall ankle rocks','Half-kneeling hip-flexor stretch','Banded lateral walk','Short-foot + big-toe drill','Reactive primer — jump rope / low pogos / A-skips · ~1 min, low + springy'],
-    runCards:[
-      { title:'Quality Run — AM', stats:['Pick one format','the weekly hard run'],
-        desc:'Your single quality session. Rotate formats week to week to keep the stimulus fresh.',
-        structuredAlts:[
-          { title:'Classic Cruise Intervals', detail:'5 × 1,000m @ threshold · 60 sec rest · controlled-hard' },
-          { title:'Broken Tempo', detail:'3 × 8 min @ tempo pace · 2 min easy jog between' },
-          { title:'Mile Repeats', detail:'4 × 1 mile @ threshold · 90 sec rest · strong but sustainable' },
-          { title:'Fartlek Threshold', detail:'20 min: 3 min hard / 2 min easy · repeat × 4' },
-          { title:'Lactate Ladder', detail:'6 · 5 · 4 · 3 min @ increasing effort · equal rest' },
-          { title:'400m Cruise Sets', detail:'10 × 400m @ 10k effort · 45 sec rest · cadence focus' },
-          { title:'Hill Threshold', detail:'6 × 3 min uphill @ threshold · jog down recovery' },
-          { title:'2-Mile Tempo Blocks', detail:'2 × 2 miles @ comfortably hard · 3 min rest between' },
-        ]
-      },
-    ],
-    slots:[
-      { id:'s3a', idx:'1', cat:'Plyo Primer', primary:'Broad Jumps', sets:'3×4 · crisp',
-        alts:[{name:'KB Swing',sets:'4×10'},{name:'Med Ball Slam',sets:'3×5'},{name:'Lateral Bounds',sets:'3×5 each'},{name:'Standing Long Jump',sets:'3×3'}] },
-      { id:'s3b', idx:'2', cat:'Heavy Hinge', primary:'Trap Bar Deadlift', sets:'4×3-5 · 2-4 RIR',
-        alts:[{name:'Conventional Deadlift',sets:'4×3'},{name:'Romanian Deadlift',sets:'4×5'},{name:'Sumo Deadlift',sets:'4×4'},{name:'Rack Pull from Knee',sets:'3×5'}] },
-      { id:'s3c', idx:'3', cat:'Quad (secondary)', primary:'Front Squat', sets:'3×6-10 · 2-3 RIR',
-        alts:[{name:'Goblet Squat',sets:'3×10'},{name:'Leg Press',sets:'3×10'},{name:'Hack Squat',sets:'4×8'},{name:'Split Squat',sets:'3×8 each'}] },
-      { id:'s3d', idx:'4', cat:'Horizontal Push', primary:'Incline DB Press', sets:'3×6-10 · 2-3 RIR',
-        alts:[{name:'Incline BB Press',sets:'4×6'},{name:'Cable Incline Press',sets:'3×12'},{name:'Weighted Push-Up',sets:'3×12'},{name:'DB Bench Press',sets:'4×8'}] },
-      { id:'s3e', idx:'5', cat:'Vertical Press', primary:'Barbell OHP', sets:'4×4-6 · 2-3 RIR',
-        alts:[{name:'Seated DB Press',sets:'3×8'},{name:'Push Press',sets:'4×4'},{name:'Arnold Press',sets:'3×10'},{name:'Landmine Press',sets:'3×10 each'}] },
-      { id:'s3f', idx:'6', cat:'Horizontal Pull', primary:'Barbell Row', sets:'3×8-12 · 1-3 RIR',
-        alts:[{name:'DB Row',sets:'4×8 each'},{name:'Cable Row',sets:'4×10'},{name:'Chest-Supported Row',sets:'3×10'},{name:'Inverted Row',sets:'3×12'}] },
-      { id:'s3g', idx:'7', cat:'Posterior Chain', primary:'Nordic Curl', sets:'2-3 sets · as able',
-        alts:[{name:'Lying Leg Curl',sets:'3×10'},{name:'Slider Ham Curl',sets:'3×10'},{name:'Good Mornings',sets:'3×10'},{name:'Single-Leg RDL',sets:'3×8 each'}] },
-      { id:'s3h', idx:'8', cat:'Rotational Core', primary:'Pallof Press Rotation', sets:'2-3×10-12 each',
-        alts:[{name:'Cable Woodchop',sets:'3×10 each'},{name:'Landmine Rotation',sets:'3×8 each'},{name:'Med Ball Rotational Throw',sets:'3×8 each'},{name:'Bird-Dog',sets:'3×10 each'}] },
-      { id:'s3i', idx:'9', cat:'Carry', primary:'Overhead Farmer Carry', sets:'3×50 steps · ¼ BW',
-        alts:[{name:'Waiter Walk',sets:'3×30m each'},{name:'Bottoms-Up KB Carry',sets:'3×30m each'},{name:'Suitcase Carry',sets:'3×30m each'}] },
-    ]
-  },
-  {
-    id:4, title:'Full Rest', subtitle:'Thu · Recovery', type:'rest', pill:'Rest', tag:'Recovery', tagType:'run',
-    desc:'Full rest — the day the Wednesday double buys back. This is where the strength adaptation actually happens. Optional light mobility only.',
-    runCards:[
-      { title:'Rest & Recover', stats:['Recovery day'],
-        desc:'No training. Walk, eat, sleep. Legs come back fresh for Friday Strength C.',
-        alts:[] },
-      { title:'Optional Mobility (if restless)', stats:['~10 min, easy'],
-        desc:'',
-        alts:['Half-kneeling hip-flexor stretch — 2×60 sec each','Couch stretch — 2×60 sec each','Foam roll quads / calves — 5 min','Easy walk — 20–30 min'] },
-    ]
-  },
-  {
-    id:5, title:'Full Body Strength C', subtitle:'Fri · Unilateral / Reactive', type:'strength', pill:'Strength C', tag:'Uni · Reactive', tagType:'strength',
-    desc:'Unilateral + reactive on fresh legs (Thursday rest sets this up). The runner day — single-leg strength, tendon stiffness, lower leg. Mains 2–3 RIR · isolation to failure.',
-    warmup:['3D lunge — 2×7 / direction','Knee-to-wall ankle rocks','Half-kneeling hip-flexor stretch','Banded lateral walk','Short-foot + big-toe drill','Reactive primer — jump rope / low pogos / A-skips · ~1 min, low + springy'],
-    slots:[
-      { id:'s5a', idx:'1', cat:'Plyo · Reactive', primary:'Pogo Hops', sets:'3×10 · low vol, crisp',
-        alts:[{name:'Single-Leg Hops',sets:'3×6 each'},{name:'Skater Bounds',sets:'3×6 each'},{name:'Line Hops',sets:'3×20 sec'},{name:'Box Drop-to-Stick',sets:'3×4'}] },
-      { id:'s5b', idx:'2', cat:'Unilateral Squat', primary:'Bulgarian Split Squat', sets:'3-4×5-8 each · 2-3 RIR',
-        alts:[{name:'Reverse Lunge',sets:'3×8 each'},{name:'Loaded Step-Up',sets:'3×8 each'},{name:'Walking Lunge',sets:'3×10 each'},{name:'Single-Leg Press',sets:'3×10 each'}] },
-      { id:'s5c', idx:'3', cat:'Unilateral Hinge', primary:'Single-Leg RDL', sets:'3×8-10 each · 2-3 RIR',
-        alts:[{name:'B-Stance RDL',sets:'3×10 each'},{name:'Single-Leg Hip Thrust',sets:'3×10 each'},{name:'Cable Single-Leg RDL',sets:'3×10 each'},{name:'Single-Leg Back Extension',sets:'3×12'}] },
-      { id:'s5d', idx:'4', cat:'Horizontal Push', primary:'Floor Press', sets:'3×6-10 · 1-3 RIR',
-        alts:[{name:'Weighted Push-Up',sets:'3×12'},{name:'DB Bench Press',sets:'4×8'},{name:'Cable Chest Press',sets:'3×12'}] },
-      { id:'s5e', idx:'5', cat:'Vertical Press', primary:'Landmine Press', sets:'3×8-10 each · 1-3 RIR',
-        alts:[{name:'Half-Kneeling DB Press',sets:'3×8 each'},{name:'Cable Press',sets:'3×12'},{name:'Arnold Press',sets:'3×10'}] },
-      { id:'s5f', idx:'6', cat:'Pull', primary:'Cable Row', sets:'3×8-12 · 1-3 RIR',
-        alts:[{name:'Lat Pulldown',sets:'3×10'},{name:'DB Row',sets:'4×8 each'},{name:'Pull-Ups',sets:'3×6'},{name:'Chest-Supported Row',sets:'3×10'}] },
-      { id:'s5g', idx:'7', cat:'Lower Leg', primary:'Standing Calf Raise', sets:'2-3×12-15',
-        alts:[{name:'Seated Calf Raise',sets:'3×15'},{name:'Single-Leg Calf Raise',sets:'3×12 each'},{name:'Tibialis Raise',sets:'3×20'},{name:'Tib-Bar Dorsiflexion',sets:'3×15'}] },
-      { id:'s5h', idx:'8', cat:'Frontal Core', primary:'Side Plank', sets:'2-3×30-45 sec each',
-        alts:[{name:'Copenhagen Plank',sets:'3×20 sec each'},{name:'Suitcase Hold',sets:'3×30 sec each'},{name:'Side Plank + Reach',sets:'3×10 each'}] },
-      { id:'s5i', idx:'9', cat:'Corrective', primary:'Hip Mobility Flow', sets:'as needed',
-        alts:[{name:'90/90 Hip Switches',sets:'2×10'},{name:'Couch Stretch',sets:'2×60 sec each'},{name:'World\'s Greatest Stretch',sets:'2×5 each'}] },
-    ]
-  },
-  {
-    id:6, title:'Easy Zone 2 or Rest', subtitle:'Sat · Optional', type:'run', pill:'Easy / Rest', tag:'Optional', tagType:'run',
-    desc:'Easy Z2 or rest — read your legs. Nothing hard. Circulation and aerobic base ahead of Sunday long run.',
-    runCards:[
-      { title:'Easy Z2 (or take the day off)', stats:['30–40 min','Zone 2','optional'],
-        desc:'Optional shakeout. If Friday Strength C hit hard, rest instead — no guilt.',
-        alts:[] },
-    ]
-  },
-  {
-    id:7, title:'Long Run', subtitle:'Sun · Aerobic Anchor', type:'run', pill:'Long Run', tag:'Aerobic Anchor', tagType:'run',
-    desc:'Weekly aerobic anchor — kept mostly easy while strength leads. Save negative-split and tempo finishes for when running becomes the priority again.',
-    runCards:[
-      { title:'Long Run — Mostly Easy', stats:['75–100 min','Zone 2'],
-        desc:'Steady easy effort. Fuel every ~45 min. Focus on form and breathing.',
-        alts:[] },
-      { title:'Optional Finish (only if fresh)', stats:['final 10–15 min'],
-        desc:'Only if legs feel good — keep it light. The block is about strength, not run PRs.',
-        structuredAlts:[
-          { title:'End Strides', detail:'6 × 30 sec strides · full walk recovery' },
-          { title:'Easy Pickups', detail:'final 10 min: 1 min light surge / 2 min easy' },
-          { title:'Gentle Progression', detail:'last 15 min drift from easy to moderate' },
-        ]
-      },
-    ]
-  },
-];
-
 const DAYS_ULUL = [
   {
     id:1, title:'Upper A + Easy Run', subtitle:'Mon · Easy Z2 / Push', type:'double', pill:'Upper + Easy', tag:'Push · Easy Run', tagType:'strength',
@@ -1032,11 +887,113 @@ const DAYS_HYBRID = DAYS_HYROX.map(d => {
   });
   return {...d, ...(HYBRID_TITLES[d.id]||{}), slots};
 });
-let ACTIVE = 'hyrox';
-let DAYS = DAYS_HYBRID;
-const PROGRAMS = { fb: DAYS_FB, ulul: DAYS_ULUL, hyrox: DAYS_HYBRID };
+// ─────────────────────────────────────────
+// 3× ULU — Upper / Lower / Upper (Dec 2026 running-led block)
+// Mon Upper A + easy · Tue speed · Wed Lower (strength) + easy · Thu Upper B + easy · Fri HYROX (lower-focused) · Sat rest · Sun long run
+// Built from the same slot library, so exercise names (and logged history) carry over.
+// ─────────────────────────────────────────
+Object.assign(SLOT_LIB, {
+  u3skip:  { id:'u3skip', cat:'Plyo · Quick', primary:'Single-Leg Jump Rope', sets:'2×20 each leg · before the lift · light + springy',
+             alts:[{name:'Single-Leg Pogos',sets:'2×15 each'},{name:'Pogo Hops',sets:'2×15'},{name:'Alternating-Foot Rope',sets:'2×45 sec'},{name:'Ankle Hops',sets:'2×20'}] },
+  u3pogo:  { id:'u3pogo', cat:'Plyo · Quick', primary:'Pogo Hops', sets:'2×15 · in the warm-up, before the speed run',
+             alts:[{name:'A-Skips',sets:'2×20m'},{name:'Jump Rope',sets:'2×45 sec'},{name:'Single-Leg Pogos',sets:'2×8 each'},{name:'Line Hops (fwd/back + lateral)',sets:'2×20 each'}] },
+  u3broad: { id:'u3broad', cat:'Plyo · Horizontal', primary:'Broad Jumps', sets:'3×3 · stick each landing · full recovery',
+             alts:[{name:'Standing Long Jump',sets:'3×3'},{name:'Skater Bounds',sets:'3×5 each'},{name:'Bounds',sets:'3×6 each'},{name:'Single-Leg Hops',sets:'3×5 each'}] },
+});
+const ULU_PLAN = {
+  1:{ core:[['u3skip','P'],
+            ['hua2','A',{sets:'4×4-6 · main lift · 2-3 min rest · 1-2 RIR'}],
+            ['hua10','B',{sets:'3×6-8 · add weight once 8 is easy'}],
+            ['hub9','C',{sets:'3×6-10'}],
+            ['hlb3','D',{sets:'3×8 · moderate · glutes for the week · no grinding'}],
+            ['hubtri','D']],
+      extra:[['hublat','E'],['hua6','E'],['hubfly','F']] },
+  2:{ core:[['u3pogo','P']], extra:[] },
+  3:{ core:[['hla1','P1',{cat:'Plyo · Main', sets:'3×3 · fresh legs · full recovery'}],
+            ['u3broad','P2'],
+            ['hlslh','P3',{primary:'Single-Leg Pogos', sets:'2×15 each · quick, stiff contacts',
+              alts:[{name:'Single-Leg Hops',sets:'3×5 each'},{name:'Single-Leg Jump Rope',sets:'2×20 each'},{name:'Single-Leg Lateral Hops',sets:'3×6 each'},{name:'Skater Bounds',sets:'3×6 each'}]}],
+            ['hlb2','A',{sets:'4×3-5 · main lift · 1-2 RIR · +5 lb when every rep is crisp'}],
+            ['hla2','B',{sets:'3×3-5 · 1-2 RIR · alternate weekly with RDL 3×6'}],
+            ['hlb4','C',{sets:'2-3×6-8 each · alternate weekly with step-ups',
+              alts:[{name:'Loaded Step-Up',sets:'3×8 each'},{name:'Deficit Reverse Lunge',sets:'3×8 each'},{name:'Reverse Lunge',sets:'3×8 each'},{name:'Walking Lunge',sets:'3×10 each'}]}],
+            ['hla7','D',{sets:'2×12-15 · hold a DB · soleus'}],['hlb8t','D',{sets:'2×15-20'}]],
+      extra:[['hlhc','E'],['hla6','E'],['hlb6','F']] },
+  4:{ core:[['hua4','A',{sets:'4×6-8 · main pull'}],
+            ['hub4','B',{sets:'3×8-10'}],
+            ['hub2','C',{primary:'Lat Pulldown',sets:'3×10-12 · neutral grip',
+              alts:[{name:'Pull-Ups',sets:'3×AMRAP'},{name:'Neutral-Grip Pull-Up',sets:'3×8'},{name:'Single-Arm Cable Pulldown',sets:'3×10 each'},{name:'Chin-Ups',sets:'3×AMRAP'}]}],
+            ['huadip','C',{sets:'3×8-10 · add weight once 10 is easy'}],
+            ['hub6','D'],['huacurl','D']],
+      extra:[['hubham','E'],['huaohe','E'],['hub8','F']] },
+};
+const EASY_CARD = (min, note) => ({ title:'Zone 2 Easy Run', stats:[min,'5:25–5:50 /km','HR cap ~135–138'],
+  desc:'HR is the limit, not pace — let pace float on hot or tired days. '+note, alts:[] });
+const ULU_DAYS = [
+  { id:1, title:'Upper A — Push + Easy Run', subtitle:'Mon · Upper A / Easy', type:'double', pill:'Up A + Run', tag:'Push · Strength', tagType:'strength',
+    desc:'Push-biased strength day. Hip thrust lives here so Wednesday can stay short and heavy. Lift first, then run.',
+    warmup:['Band pull-aparts — 2×15','Shoulder CARs — 5 each','Scap push-ups — 2×10','Light external rotation — 2×15'],
+    restNote:REST_NOTE,
+    runCards:[ EASY_CARD('8–10 km','Flushes out Sunday’s long run. Optional 4–6 × 20 sec strides.') ] },
+  { id:2, title:'Speed Run', subtitle:'Tue · Threshold', type:'run', pill:'Speed', tag:'Quality Run', tagType:'run',
+    desc:'The week’s one quality run, on fresh legs — no lifting today. Threshold is the default; it builds the aerobic ceiling a speed-strong, endurance-limited runner needs.',
+    warmup:['2 km easy','Leg swings — 10 each direction','A-skips — 2×20m','2–3 strides'],
+    runCards:[
+      { title:'Threshold Session', stats:['~4:28–4:32 /km','2 km WU · 1–2 km CD','10–13 km total'],
+        desc:'Even splits first; progress reps or duration before pace. Once a format feels controlled with even splits, take 3–5 sec/km off.',
+        structuredAlts:[
+          { title:'→ 2 km Repeats (default)', detail:'4–5 × 2 km @ 4:28–4:32 · 90 sec rest' },
+          { title:'→ Continuous Tempo', detail:'25–35 min @ ~4:32' },
+          { title:'→ Broken Tempo', detail:'3 × 10 min @ threshold · 60–90 sec float' },
+          { title:'→ 1 km Repeats', detail:'8 × 1 km @ ~4:25 · 60 sec rest' },
+          { title:'→ Progression Run', detail:'12 km in thirds: easy → HM pace → threshold' },
+          { title:'▲ VO₂ Rotation', detail:'every 3–4 weeks only — 5 × 1 km @ ~4:05, 2 min jog' },
+        ] },
+    ] },
+  { id:3, title:'Lower — Strength + Easy Run', subtitle:'Wed · Lower / Easy', type:'double', pill:'Lower + Run', tag:'Squat · Deadlift', tagType:'strength',
+    desc:'The one heavy leg day, on fresh legs. Low reps, 1–2 in reserve, short — high-rep leg work lives on Friday. Lift first, then the easy run. If Friday’s lunges and sled feel dead, cut a squat or deadlift set before anything else.',
+    warmup:['3D lunge — 2×7 / direction','Knee-to-wall ankle rocks','Half-kneeling hip-flexor stretch','Banded lateral walk'],
+    restNote:REST_NOTE,
+    runCards:[ EASY_CARD('6–8 km','After the lift. Truly easy — no strides.') ] },
+  { id:4, title:'Upper B — Pull + Easy Run', subtitle:'Thu · Upper B / Easy', type:'double', pill:'Up B + Run', tag:'Pull · Volume', tagType:'strength',
+    desc:'Pull-biased volume day, upper only so Friday gets fresh legs. Expect the easy run to feel a bit flat after Wednesday — that’s fine.',
+    warmup:['Band pull-aparts — 2×15','Shoulder CARs — 5 each','Scap pull-ups — 2×8','Cat-cow — 2×8'],
+    restNote:REST_NOTE,
+    runCards:[ EASY_CARD('8–10 km','No strides — Friday needs the legs.') ] },
+];
+const HX = DAYS_HYROX.find(d => d.id === 5), LR = DAYS_HYROX.find(d => d.id === 7), RS = DAYS_HYROX.find(d => d.id === 6);
+const DAYS_ULU = [
+  ...ULU_DAYS.map(d => {
+    const plan = ULU_PLAN[d.id];
+    const rows = [...plan.core.map(([id,g,ov]) => [id, g, ov, false]), ...plan.extra.map(([id,g,ov]) => [id, g, ov, true])];
+    const groups = [...new Set(rows.map(r => r[1]))];
+    const slots = rows.map(([id, g, ov, extra]) => {
+      const {opt, ss, idx, ladder, ...base} = SLOT_LIB[id];
+      const mates = rows.filter(r => r[1] === g), L = String.fromCharCode(65 + groups.indexOf(g));
+      const slot = {...base, id, ...(ov||{}), ...(extra ? {extra:true} : {})};
+      if (mates.length > 1) { slot.ss = L; slot.idx = L + (mates.findIndex(r => r[0] === id) + 1); } else slot.idx = L;
+      if (id === 'hla1') slot.ladder = 'thu';
+      return slot;
+    });
+    return {...d, slots};
+  }),
+  { ...HX, title:'HYROX — Lower-Focused', subtitle:'Fri · HYROX / Legs', pill:'HYROX', tag:'Lower · Compromised',
+    desc:'Your second leg day — the high-rep, single-leg and muscular-endurance work lives here (sled, lunges, wall balls, carries), so Wednesday stays heavy and short. Run segments ~4:25–4:40 /km, race effort on tired legs. If Sunday long runs start feeling heavy, trim lunge and sled volume first.',
+    runCards: HX.runCards.map(c => ({...c, desc:'Rotate formats. Bias the stations to legs: sled push/pull, sandbag lunge, wall balls, carries. Run segments ~4:25–4:40 /km.'})),
+    slots: HX.slots.filter(x => x.id !== 'hx0').map((x, i) => ({...x, idx:String(i + 1)})) },
+  { ...RS, desc:'Full rest — Friday’s leg work runs straight into Sunday’s long run, so protect this day. Tennis counts as a session; if you play, keep it social.' },
+  { ...LR, desc:'Mostly easy, on rested legs. Build ~1–2 km every 2 weeks toward 20–22 km. Keep it ≤ ~30% of the week. Fuel every ~40 min.',
+    runCards:[
+      { title:'Long Run', stats:['15–22 km','5:25–5:50 /km','HR cap ~138'],
+        desc:'Easy base effort. Distance first — add a quality block only once the distance feels routine.', alts:[] },
+      ...LR.runCards.filter(c => c.title.startsWith('Embedded') || c.title.startsWith('Optional')),
+    ] },
+];
+let ACTIVE = 'ulu';
+let DAYS = DAYS_ULU;
+const PROGRAMS = { ulu: DAYS_ULU, ulul: DAYS_ULUL, hyrox: DAYS_HYBRID };
 const SUBTITLES = {
-  fb: 'ABC · 3 full-body days (squat / hinge / unilateral). Strength leads; running is easy support. Log weights — history shows on every exercise.',
+  ulu: 'ULU · Mon upper A · Tue speed · Wed lower (heavy) · Thu upper B · Fri HYROX (legs) · Sun long run. 6 run days. Core lifts first; ⏱ Express hides “+ if time”.',
   ulul: 'ULUL · 4 days, Upper/Lower ×2 with running baked in. Heavy once, light-variation once per pattern. ⚡ = superset. Shares logged history with the 3× program.',
   hyrox: 'Mon upper · Tue deadlift · Wed upper · Thu squat · Fri HYROX · Sun long run. Core lifts first; ⏱ Express hides “+ if time”.'
 };
@@ -1068,7 +1025,7 @@ function renderNav() {
 
 function switchProgram(key, btn) {
   ACTIVE = key;
-  DAYS = PROGRAMS[key] || DAYS_FB;
+  DAYS = PROGRAMS[key] || DAYS_ULU;
   document.getElementById('subtitle').innerHTML = SUBTITLES[ACTIVE];
   document.querySelectorAll('.prog-btn').forEach(b=>b.classList.remove('active'));
   if (btn) btn.classList.add('active');
