@@ -903,10 +903,12 @@ Object.assign(SLOT_LIB, {
 const ULU_PLAN = {
   1:{ core:[['u3skip','P'],
             ['hua2','A',{sets:'4×4-6 · main lift · 2-3 min rest · 1-2 RIR'}],
-            ['hua10','B',{sets:'3×6-8 · add weight once 8 is easy'}],
-            ['hub9','C',{sets:'3×6-10'}],
-            ['hlb3','D',{sets:'3×8 · moderate · glutes for the week · no grinding'}],
-            ['hubtri','D']],
+            ['hub3','B',{sets:'3×8-10 · chest on the pad · spares the low back for Wed'}],
+            ['hub9','B',{sets:'3×6-10'}],
+            ['hua10','C',{sets:'3×6-8 · add weight once 8 is easy'}],
+            ['hlb3','C',{sets:'3×8 · moderate · glutes for the week · no grinding'}],
+            ['hubtri','D'],['hubham','D',{primary:'DB Biceps Curl',sets:'3×8-12 · dumbbells',
+              alts:[{name:'Hammer Curl',sets:'3×10-12'},{name:'Incline DB Curl',sets:'3×8-10'},{name:'Cable Curl',sets:'3×12'},{name:'Barbell Curl',sets:'3×8-10'}]}]],
       extra:[['hublat','E'],['hua6','E'],['hubfly','F']] },
   2:{ core:[['u3pogo','P']], extra:[] },
   3:{ core:[['hla1','P1',{cat:'Plyo · Main', sets:'3×3 · fresh legs · full recovery'}],
@@ -925,7 +927,7 @@ const ULU_PLAN = {
               alts:[{name:'Pull-Ups',sets:'3×AMRAP'},{name:'Neutral-Grip Pull-Up',sets:'3×8'},{name:'Single-Arm Cable Pulldown',sets:'3×10 each'},{name:'Chin-Ups',sets:'3×AMRAP'}]}],
             ['huadip','C',{sets:'3×8-10 · add weight once 10 is easy'}],
             ['hub6','D'],['huacurl','D']],
-      extra:[['hubham','E'],['huaohe','E'],['hub8','F']] },
+      extra:[['huaohe','E'],['hub8','F']] },
 };
 const EASY_CARD = (min, note) => ({ title:'Zone 2 Easy Run', stats:[min,'5:25–5:50 /km','HR cap ~135–138'],
   desc:'HR is the limit, not pace — let pace float on hot or tired days. '+note, alts:[] });
